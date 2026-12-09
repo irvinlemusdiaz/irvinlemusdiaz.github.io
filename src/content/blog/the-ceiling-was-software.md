@@ -3,7 +3,7 @@ title: "The Ceiling Was Software. The Limits, Imagination."
 description: "Two weeks ago I wrote that my Intel Arc Pro B70 had hit its ceiling. Then I gave it a new brain: Rune 4, running Qwen4-35B, writes 2.5× faster on the exact same card."
 date: 2026-12-08
 tags: [homelab, intel-arc, llama.cpp, rune-ai, qwen, beginners]
-draft: true
+draft: false
 ---
 
 Two weeks ago I wrote that [my B70 had hit its ceiling](/blog/pushing-the-b70-four-tries-one-lesson/). I tried a newer llama.cpp, a bigger memory, more power and a smaller model file, and none of it made Rune faster. My conclusion was that Rune was about as fast as this card goes.
