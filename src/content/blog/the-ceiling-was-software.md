@@ -69,6 +69,25 @@ The result: **zero GPU faults**, and nothing I already had stopped working.
 
 **Beginner lesson:** never tear down something that works to try something new. Build the new thing next to it, test it, then switch.
 
+## A first taste of real work
+
+I'm building **Loki**, a desktop pet made with Godot and Rust that can open your apps and find your files. Before Loki becomes Rune 4's big test, I gave it a warm-up. I opened Loki in VS Code, picked Rune 4 in Qwen Code, and asked it to tell me about itself and explain the Rust part of the project.
+
+![Qwen Code in VS Code with Rune 4 explaining the Rust part of the Loki project: a Godot GDExtension built as loki_brain.dll](/images/rune-4-loki-rust-1.png)
+
+It spent 35 seconds looking around the project: seven tool calls, about 64,000 tokens of my code read (most of it cached), and four rounds of thinking. Then it walked me through the whole thing: what the Rust "brain" is, how it plugs into Godot, and what each of its three modules does.
+
+![Rune 4's table of Loki's three Rust modules: apps.rs, files.rs and hotkey.rs, plus the planned phase 4](/images/rune-4-loki-rust-2.png)
+
+Then I asked Claude Opus 5.5 to audit the answer against the real source code. The verdict: **no factual errors.** The structure, all three modules, the find-then-launch trick and my plans for phase 4 were all right. A few spots were simplified:
+
+- Its example, `brain.open_app("spotify")`, was copied from a comment. That method exists, but Loki actually uses `find_app` and then `launch_app` (which Rune explains a few lines later).
+- It credited "solid OS bindings," but Loki doesn't use any Windows library. I declared the Windows calls by hand, with only Rust's standard library.
+- It listed three folders for the backup file search. There are seven.
+- It said "I'm not Rune, I'm Qwen Code." Half right: Qwen Code is the tool, and its instructions tell the model to use that name. The model underneath is Rune 4.
+
+Slightly off is a lot better than completely wrong. Most tech CEOs would kill for that kind of blunder.
+
 ## What this means if you're buying a budget card
 
 **The biggest upgrade isn't always new hardware.** Two weeks ago I'd squeezed everything I could out of this card. The thing holding it back wasn't the card. It was the software and the model. A model built to run well on the hardware you already have can beat any tweak.
@@ -81,7 +100,7 @@ The result: **zero GPU faults**, and nothing I already had stopped working.
 
 **Rune 4 is my new default.** This week I'm using it as my everyday AI, including through RuneAI, the Android app I built for it.
 
-**Its first real test is coming.** I'm building a project called **Loki**. Claude Opus 5.5 set it up and laid out the problem, and Rune 4 is going to finish it. That's the real proof: not tokens per second, but whether it can finish real work. I'm waiting on the result with a lot of anticipation, and I'll write about it soon.
+**The real test is next.** Claude Opus 5.5 set Loki up and laid out the problem, and Rune 4 is going to finish it. Explaining code is one thing; finishing a project is another. That's the real proof: not tokens per second, but whether it can finish real work. I'm waiting on the result with a lot of anticipation, and I'll write about it soon.
 
 **And maybe a bigger memory.** I want to give Rune 4 a bigger context window, so it can hold more of a project in its head at once. But I have to be careful here, because the context window lives on the **card**, not in system RAM. Right now Rune 4 leaves about 3 GB of the card free, and [Rune Deep taught me](/blog/pushing-the-b70-four-tries-one-lesson/) that cutting it too close ends in crashes. I could push some of it into system RAM, but then it has to travel over Thunderbolt for every word, which is much slower. So I'll test it carefully, like everything else.
 
