@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-12-08",
   "hardware": [
     {
       "k": "GPU",
@@ -15,7 +15,7 @@
     },
     {
       "k": "Host",
-      "v": "Intel Core Ultra 7 165U (Meteor Lake), 64 GB RAM"
+      "v": "Intel Core Ultra 7 165U (Meteor Lake), 64 GB RAM (holds Rune 4's 20 GB Engram table)"
     },
     {
       "k": "OS / driver",
@@ -23,14 +23,18 @@
     },
     {
       "k": "Engine",
-      "v": "llama.cpp (SYCL + Level Zero, oneAPI 2026.2) and vLLM XPU"
+      "v": "llama.cpp SYCL (b13085 for Qwen 4, July build for Qwen 3.8; oneAPI 2026.2) and vLLM XPU"
     },
     {
       "k": "Serving",
-      "v": "llama-swap: llama.cpp models + vLLM 4-bit (Rune Fast), loaded on demand"
+      "v": "llama-swap: Rune 4, Rune (Qwen 3.8) and Rune Fast (vLLM), one at a time, loaded on demand"
     },
     {
-      "k": "Main model",
+      "k": "Main model (Rune 4)",
+      "v": "Qwen4-35B-A3B: UD-Q4_K_XL (23 GiB) on the B70 + Q8_0 Engram (20 GiB) in system RAM, 128K context"
+    },
+    {
+      "k": "Previous model (Rune)",
       "v": "Qwen3.8-27B, UD-Q6_K (22 GB), 128K context"
     },
     {
@@ -40,24 +44,24 @@
   ],
   "headline": [
     {
-      "n": "60",
-      "l": "tok/s writing with vLLM 4-bit + MTP (Rune Fast)"
+      "n": "87.5",
+      "l": "tok/s writing with Rune 4 (Qwen4-35B-A3B + MTP)"
     },
     {
-      "n": "33.7",
-      "l": "tok/s writing with llama.cpp Q6 + MTP (default Rune)"
+      "n": "2,400",
+      "l": "tok/s reading an 8K-token prompt (Rune 4)"
+    },
+    {
+      "n": "1.4 s",
+      "l": "to read a 1024×768 picture (Rune 4)"
+    },
+    {
+      "n": "14 s",
+      "l": "to swap Rune 4 in"
     },
     {
       "n": "113K",
-      "l": "tokens read in a needle test, fact found, no crash (Rune)"
-    },
-    {
-      "n": "641",
-      "l": "tok/s reading an 8K-token prompt"
-    },
-    {
-      "n": "4.3 s",
-      "l": "to read a 1024×768 picture (vision on the GPU)"
+      "l": "tokens read in a needle test, fact found (Rune, Qwen 3.8)"
     },
     {
       "n": "6.5 s",
@@ -65,6 +69,129 @@
     }
   ],
   "experiments": [
+    {
+      "id": "rune-4-qwen4",
+      "date": "2026-12-08",
+      "title": "Rune 4: Qwen4-35B-A3B, 2.5× faster on the same card",
+      "summary": "Qwen4-35B-A3B is a mixture-of-experts model: about 35B parameters in total, but only about 3.8B active for each token, so each token takes far less work than a dense 27B model. Its 20 GB Engram lookup table is loaded into system RAM, leaving the B70's memory for the main model, the context and vision. It needs a newer llama.cpp (b13085), and in this build multi-token prediction (MTP) works on Intel again.",
+      "setup": {
+        "engine": "llama.cpp SYCL b13085 (aa16847), GGML_SYCL_F16=ON, MTP draft n-max 2, 8-bit KV, 128K context",
+        "model": "Qwen4-35B-A3B UD-Q4_K_XL (23 GiB, on the B70) + Q8_0 Engram (20.3 GiB, system RAM) + F16 vision",
+        "method": "Separate test server first, then the same bench as earlier runs: 400-token answer (short), ~8.1K-token prompt (long), and a 1024×768 picture"
+      },
+      "charts": [
+        {
+          "title": "Writing speed, short answer",
+          "unit": "tokens/s",
+          "bars": [
+            {
+              "label": "Rune (Qwen 3.8, llama.cpp)",
+              "value": 35.0,
+              "muted": true
+            },
+            {
+              "label": "Rune Fast (Qwen 3.8, vLLM)",
+              "value": 60.4
+            },
+            {
+              "label": "Rune 4 (Qwen 4)",
+              "value": 87.5,
+              "highlight": true,
+              "note": "2.5×"
+            }
+          ]
+        },
+        {
+          "title": "Writing speed, 8K prompt",
+          "unit": "tokens/s",
+          "bars": [
+            {
+              "label": "Rune (Qwen 3.8)",
+              "value": 28.6,
+              "muted": true
+            },
+            {
+              "label": "Rune 4 (Qwen 4)",
+              "value": 76.4,
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "title": "Reading an 8K-token prompt",
+          "unit": "tokens/s",
+          "bars": [
+            {
+              "label": "Rune (Qwen 3.8)",
+              "value": 642,
+              "muted": true
+            },
+            {
+              "label": "Rune 4 (Qwen 4)",
+              "value": 2407,
+              "highlight": true,
+              "note": "≈4×"
+            }
+          ]
+        },
+        {
+          "title": "MTP on Rune 4",
+          "unit": "tokens/s, short answer",
+          "bars": [
+            {
+              "label": "No MTP",
+              "value": 75.9,
+              "muted": true
+            },
+            {
+              "label": "MTP n-max 2 (88% of guesses kept)",
+              "value": 87.5,
+              "highlight": true,
+              "note": "+15%"
+            }
+          ]
+        },
+        {
+          "title": "Time to read a 1024×768 picture",
+          "unit": "seconds",
+          "higherIsBetter": false,
+          "bars": [
+            {
+              "label": "Rune (Qwen 3.8)",
+              "value": 4.3,
+              "muted": true
+            },
+            {
+              "label": "Rune 4 (Qwen 4)",
+              "value": 1.42,
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "title": "Time to swap the model in",
+          "unit": "seconds",
+          "higherIsBetter": false,
+          "bars": [
+            {
+              "label": "Rune Fast (vLLM)",
+              "value": 164.5,
+              "muted": true
+            },
+            {
+              "label": "Rune (Qwen 3.8)",
+              "value": 27.5
+            },
+            {
+              "label": "Rune 4 (Qwen 4)",
+              "value": 14,
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "verdict": "<b>Adopted as the new default.</b> Thinking mode runs at 73.2 tok/s and tool calls work. With 128K context and 8-bit KV, about 2.6–3.0 GB of the card stays free, with 0 GPU faults. It runs next to the Qwen 3.8 setup, which still loads at boot, with a one-command rollback. Still to prove: quality on a real coding project, and how far the context can safely grow."
+    },
     {
       "id": "q5-vs-q6-2",
       "date": "2026-11-25",
