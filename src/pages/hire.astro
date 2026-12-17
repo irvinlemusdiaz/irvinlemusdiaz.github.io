@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+
+const kinds = ['An app', 'Automation', 'A custom tool', 'A private AI server'];
+const faq = [
+  ['How do you price projects?', 'Most work is a fixed price after our first conversation, so you know the total up front. Open-ended work can be hourly. No hidden fees.'],
+  ['How long will it take?', "I give you an honest timeline before we start, and stick to it. Small scripts can take days; full desktop apps are typically a few weeks."],
+  ['Do I own the code?', 'Yes. Once the project is paid for, the source code is yours, handed over with documentation so you are never locked in.'],
+  ['What if I need changes after launch?', 'Minor fixes after launch are on me, and I am available for future updates or new features at a fair rate.'],
+  ['Do you work with non-technical clients?', 'Absolutely. I keep jargon out of our conversations and make sure you always know what is happening with your project and why.'],
+];
+---
+
+<Base
+  title="Work with me · irvin.lab"
+  description="Hire Irvin Lemus Diaz for Godot apps, Python automation, custom tools and private AI servers. Fixed quotes, weekly updates, and you own the code."
+  hideFootCta
+>
+  <section class="page-hero">
+    <div class="wrap hire-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>Taking new projects</span>
+        <h1 class="h-page h-serif" style="margin-top:22px">Tell me what you're trying to build.</h1>
+        <p class="lede">
+          I'm Irvin, a freelance programmer. I build Godot apps, Python automation and private AI servers, and I explain
+          everything in plain language. You'll get a reply within 24 hours with honest thoughts and next steps.
+        </p>
+        <div class="trio">
+          <div><div class="n accent">24h</div><div class="l">reply time</div></div>
+          <div><div class="n">Fixed</div><div class="l">quotes up front</div></div>
+          <div><div class="n">Yours</div><div class="l">the code, fully</div></div>
+        </div>
+      </div>
+      <form class="card form" id="contactForm">
+        <div class="row2">
+          <label>Your name<input type="text" id="cf-name" name="name" autocomplete="name" required /></label>
+          <label>Email<input type="email" id="cf-email" name="email" autocomplete="email" required /></label>
+        </div>
+        <fieldset>
+          <legend style="margin-bottom:8px">What do you need?</legend>
+          <div class="filters" id="kindPicker">
+            {kinds.map((k, i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}
+          </div>
+        </fieldset>
+        <label>Tell me about it<textarea id="cf-msg" name="message" rows="5" placeholder="What problem are you solving? Any deadline?" required></textarea></label>
+        <button type="submit" class="btn btn-primary">Send message →</button>
+        <p class="note">This opens your email app with the message ready to send. Or email <a href="mailto:irvin.lemus.diaz@gmail.com">irvin.lemus.diaz@gmail.com</a></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h-section" style="margin-bottom:22px">What I build</h2>
+      <div class="grid-2">
+        <div class="card"><span class="faint mono" style="font-size:12px">01</span><strong style="display:block;font-size:20px;margin:10px 0 8px">Desktop &amp; Android apps</strong><p class="muted" style="margin:0">Clean Godot 4 apps that ship as one .exe or an APK.</p><p class="mono" style="margin:14px 0 0;font-size:12px">see it: <a href="/projects/freecalc/">FreeCalc</a>, <a href="/projects/rune-ai/">RuneAI</a></p></div>
+        <div class="card"><span class="faint mono" style="font-size:12px">02</span><strong style="display:block;font-size:20px;margin:10px 0 8px">Automation &amp; scripts</strong><p class="muted" style="margin:0">Python tools and CLIs that take the repetitive work off your plate, with real tests.</p><p class="mono" style="margin:14px 0 0;font-size:12px">see it: <a href="/projects/file-organizer/">File Organizer</a></p></div>
+        <div class="card"><span class="faint mono" style="font-size:12px">03</span><strong style="display:block;font-size:20px;margin:10px 0 8px">Custom programs</strong><p class="muted" style="margin:0">Backend APIs, integrations and one-off tools built around exactly your needs.</p><p class="mono" style="margin:14px 0 0;font-size:12px">see it: <a href="/projects/vidpull/">VidPull</a></p></div>
+        <div class="card card-accent"><span class="faint mono" style="font-size:12px">04</span><strong style="display:block;font-size:20px;margin:10px 0 8px">Self-hosted AI</strong><p class="muted" style="margin:0">A private AI server on your own hardware: nothing leaves your network, with monitoring and backups.</p><p class="mono" style="margin:14px 0 0;font-size:12px">see it: <a href="/benchmarks/">Rune AI benchmarks</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h-section" style="margin-bottom:22px">How it works</h2>
+      <ol class="steps">
+        <li><strong>Discover</strong><span>We talk goals, scope and budget. You get a clear quote and timeline.</span></li>
+        <li><strong>Build</strong><span>Weekly check-ins so you can see progress and steer.</span></li>
+        <li><strong>Refine</strong><span>You review, I revise, until it's right.</span></li>
+        <li><strong>Launch</strong><span>Source code, docs, and support after go-live.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq-grid">
+      <h2 class="h-serif" style="font-size:34px">Good to know</h2>
+      <div class="faq">
+        {
+          faq.map(([q, a], i) => (
+            <details open={i === 0}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  let kind = 'An app';
+  const kindButtons = document.querySelectorAll<HTMLButtonElement>('#kindPicker button');
+  kindButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      kind = btn.dataset.kind ?? kind;
+      kindButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    }),
+  );
+
+  // No server here, so the form opens the visitor's email app with the message filled in.
+  const form = document.getElementById('contactForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? '';
+    const name = val('cf-name');
+    const email = val('cf-email');
+    const msg = val('cf-msg');
+    const subject = encodeURIComponent(`Project enquiry (${kind}) from ${name}`);
+    const body = encodeURIComponent(`${msg}\n\nWhat I need: ${kind}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:irvin.lemus.diaz@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>

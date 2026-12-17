@@ -1,23 +1,70 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import bench from '../../data/benchmarks.json';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const [feature, ...rest] = projects;
+const released = projects.filter((p) => p.data.status === 'released').length;
+const statusLabel = (s: string) => ({ released: 'RELEASED', 'in-progress': 'IN PROGRESS', 'coming-soon': 'COMING SOON' })[s] ?? s;
 ---
 
-<Base title="Projects — Irvin Lemus Diaz" description="Godot desktop and Android apps, Python automation, and a self-hosted AI server.">
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Selected work</span>
-      <h1>Projects.</h1>
-      <p class="lede">Things I've built, each one solving a specific problem, with the story of how it came together.</p>
+<Base title="Projects · irvin.lab" description="Godot desktop and Android apps, Python automation, and a self-hosted AI server, each with a write-up of how it was built.">
+  <section class="page-hero" style="padding-bottom:44px">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">// Projects · {projects.length} built · {released} released</p>
+        <h1 class="h-page">Things I've shipped.</h1>
+      </div>
+      <p class="muted" style="margin:0;max-width:420px">Each one solves a specific problem, and each has a write-up of how it was built and what went wrong.</p>
     </div>
   </section>
-  <section>
+
+  <section class="section" style="padding-bottom:56px">
+    <div class="wrap bento">
+      {
+        feature && (
+          <a href={`/projects/${feature.id}/`} class="card feature">
+            <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+              <span class:list={['status', feature.data.status]}>● {statusLabel(feature.data.status)} · {feature.data.kind.toUpperCase()}</span>
+              <span class="mono faint" style="font-size:12px">case study →</span>
+            </div>
+            <h2>{feature.data.title}</h2>
+            <p>{feature.data.summary}</p>
+            {feature.id === 'rune-ai' && (
+              <div class="mini-stats">
+                <div><div class="n" style="color:var(--link)">{bench.headline[0].n}</div><div class="l">tok/s writing</div></div>
+                <div><div class="n">{bench.headline[1].n}</div><div class="l">tok/s reading</div></div>
+                <div><div class="n">{bench.headline[2].n}</div><div class="l">to read a picture</div></div>
+              </div>
+            )}
+            {feature.data.screenshots[0] && <img src={feature.data.screenshots[0].src} alt={feature.data.screenshots[0].alt} loading="lazy" style="border-radius:12px;border:1px solid var(--border)" />}
+            <div class="chips">{feature.data.stack.map((s) => <span class="chip">{s}</span>)}</div>
+          </a>
+        )
+      }
+      {
+        rest.map((p) => (
+          <a href={`/projects/${p.id}/`} class:list={['card', 'tile-p', { soon: p.data.status === 'coming-soon' }]}>
+            {p.data.screenshots[0] && <img src={p.data.screenshots[0].src} alt={p.data.screenshots[0].alt} loading="lazy" />}
+            <span class:list={['status', p.data.status]}>
+              {p.data.status === 'coming-soon' ? '○' : '●'} {statusLabel(p.data.status)} · {p.data.kind.toUpperCase()}
+            </span>
+            <strong>{p.data.title}</strong>
+            <p>{p.data.summary}</p>
+            <span class="mono faint" style="font-size:12px;margin-top:auto">{p.data.stack.slice(0, 3).join(' · ')}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
-      <div class="work-grid">
-        {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+      <div class="card principles">
+        <div><span class="eyebrow" style="margin:0">How I work · 01</span><strong>Measure first</strong><p>Every change gets a before and after number, and the losers are written up too.</p></div>
+        <div><span class="eyebrow" style="margin:0">02</span><strong>Ship one file</strong><p>Apps that run from a single .exe or APK, with no setup for your users.</p></div>
+        <div><span class="eyebrow" style="margin:0">03</span><strong>Always a rollback</strong><p>New things are built next to what works, so nothing breaks on the way.</p></div>
       </div>
     </div>
   </section>

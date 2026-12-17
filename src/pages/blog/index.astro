@@ -1,41 +1,114 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getPosts, allSeries, seriesPosts, postLabel, isoDate } from '../../lib/site';
 
-const posts = (await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true))).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const posts = await getPosts();
+const series = allSeries()
+  .map(([id, info]) => ({ id, info, parts: seriesPosts(posts, id) }))
+  .filter((s) => s.parts.length > 0);
+
+// Topic filters: each one matches posts that carry its tag.
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'homelab', label: 'Homelab AI' },
+  { id: 'godot', label: 'Godot apps' },
+  { id: 'beginners', label: 'Beginner-friendly' },
+];
 ---
 
-<Base title="Blog — Irvin Lemus Diaz" description="Write-ups on Godot projects, the Rune AI homelab, and Intel Arc Pro B70 experiments.">
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Writing</span>
-      <h1>Blog.</h1>
-      <p class="lede">Build logs, lessons learned, and experiments from my Godot projects and my self-hosted AI server.</p>
+<Base
+  title="Lab notes · irvin.lab"
+  description="Write-ups on the Rune AI homelab, Intel Arc Pro B70 experiments and free Godot apps. Written for beginners, with the real numbers."
+>
+  <section class="page-hero ruled">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow">// Lab notes · {posts.length} posts · {series.length} series</p>
+        <h1 class="h-page h-serif">Everything I build, break and measure.</h1>
+        <p class="lede">Written for beginners, with the real numbers and the mistakes left in.</p>
+      </div>
+      <div class="card card-accent">
+        <strong style="font-size:16px">Follow in your feed reader</strong>
+        <p class="muted" style="margin:6px 0 14px;font-size:14px">No email, no tracking. Pick everything or one series.</p>
+        <div class="rss-links" style="margin:0">
+          <a href="/rss.xml" class="primary">rss.xml</a>
+          {series.map((s) => <a href={`/series/${s.id}.xml`}>series/{s.id}.xml</a>)}
+        </div>
+      </div>
     </div>
   </section>
-  <section>
-    <div class="wrap" style="max-width:900px">
-      {posts.length === 0 && <p class="empty-note">First posts are on the way.</p>}
-      <div class="post-list">
+
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <h2 class="eyebrow">Series</h2>
+      <div class="series-grid">
         {
-          posts.map((p) => (
-            <a class="post-item" href={`/blog/${p.id}/`}>
-              <span class="date">{fmt(p.data.date)}</span>
-              {p.data.draft && <span class="draft-badge">DRAFT</span>}
-              <h3>{p.data.title}</h3>
-              <p>{p.data.description}</p>
-              <div class="tag-row">
-                {p.data.tags.map((t) => (
-                  <span class="tag-chip">{t}</span>
-                ))}
+          series.map((s, i) => (
+            <a href={`/blog/${s.parts[0].id}/`} class="card series-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <span class="status in-progress">
+                  {s.parts.length} {s.parts.length === 1 ? 'PART' : 'PARTS'}
+                  {i === 0 ? ' · START AT PART 1' : ''}
+                </span>
+                <span class="pips" aria-hidden="true">
+                  {s.parts.map(() => <span />)}
+                </span>
               </div>
+              <span class="title">{s.info.title}</span>
+              <p>{s.info.description}</p>
             </a>
           ))
         }
       </div>
     </div>
   </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 class="h-section">All posts</h2>
+        <div class="filters" role="group" aria-label="Filter posts by topic">
+          {filters.map((f) => <button type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>{f.label}</button>)}
+        </div>
+      </div>
+      <div id="postList">
+        {
+          posts.map((p) => (
+            <a href={`/blog/${p.id}/`} class="post-row" data-tags={p.data.tags.join(' ')}>
+              <span class="d">{isoDate(p.data.date)}</span>
+              <span>
+                <span class="t">{p.data.title}</span>
+                <span class="x">{p.data.description}</span>
+              </span>
+              <span class="s">
+                {postLabel(p)}
+                {p.data.draft && ' · DRAFT'}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <p id="noMatch" class="muted" hidden>No posts on that topic yet.</p>
+    </div>
+  </section>
 </Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const rows = document.querySelectorAll<HTMLElement>('#postList .post-row');
+  const none = document.getElementById('noMatch');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      let shown = 0;
+      rows.forEach((row) => {
+        const tags = (row.dataset.tags ?? '').split(' ');
+        const show = f === 'all' || tags.includes(f);
+        row.hidden = !show;
+        if (show) shown++;
+      });
+      if (none) none.hidden = shown > 0;
+    }),
+  );
+</script>

@@ -1,0 +1,22 @@
+{
+  "rune": {
+    "title": "Rune: building a homelab AI on an Intel Arc Pro B70",
+    "short": "Rune on a B70",
+    "description": "From 2 tokens a second on the wrong GPU to a 35B model that uses its own tools. Every mistake included.",
+    "posts": [
+      "arc-pro-b70-local-llm-server",
+      "ten-for-ten-bios-update-brought-vllm-back",
+      "pushing-the-b70-four-tries-one-lesson",
+      "the-ceiling-was-software",
+      "rune-built-its-own-toolbox"
+    ]
+  },
+  "godot-apps": {
+    "title": "Free apps, made in Godot",
+    "short": "Godot apps",
+    "description": "FreeCalc, and soon Loki the desktop pet.",
+    "posts": [
+      "freecalc-1-0-free-graphing-calculator"
+    ]
+  }
+}

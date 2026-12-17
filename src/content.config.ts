@@ -9,6 +9,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    // Optional series, e.g. series: rune + part: 3 (series titles live in src/data/series.json)
+    series: z.string().optional(),
+    part: z.number().optional(),
     // Drafts show up with `npm run dev` but are left out of the live site.
     draft: z.boolean().default(false),
   }),
