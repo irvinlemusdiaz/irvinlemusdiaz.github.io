@@ -1,0 +1,12 @@
+{
+  "rune": {
+    "title": "Rune: building a homelab AI on an Intel Arc Pro B70",
+    "short": "Rune on a B70",
+    "description": "From 2 tokens a second on the wrong GPU to a 35B model that uses its own tools. Every mistake included."
+  },
+  "godot-apps": {
+    "title": "Free apps, made in Godot",
+    "short": "Godot apps",
+    "description": "FreeCalc, and soon Loki the desktop pet."
+  }
+}
