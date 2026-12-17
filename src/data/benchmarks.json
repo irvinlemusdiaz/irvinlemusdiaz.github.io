@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "hardware": [
     {
       "k": "GPU",
@@ -27,7 +27,7 @@
     },
     {
       "k": "Serving",
-      "v": "llama-swap: Rune 4, Rune (Qwen 3.8) and Rune Fast (vLLM), one at a time, loaded on demand"
+      "v": "llama-swap: Rune 4 (preloaded at boot) and ComfyUI, one at a time, loaded on demand. Rune (Qwen 3.8) and Rune Fast (vLLM) retired and parked on 2026-12-13"
     },
     {
       "k": "Main model (Rune 4)",
@@ -35,7 +35,7 @@
     },
     {
       "k": "Previous model (Rune)",
-      "v": "Qwen3.8-27B, UD-Q6_K (22 GB), 128K context"
+      "v": "Qwen3.8-27B, UD-Q6_K (22 GB), 128K context (retired, parked)"
     },
     {
       "k": "Images",
@@ -190,7 +190,7 @@
           ]
         }
       ],
-      "verdict": "<b>Adopted as the new default.</b> Thinking mode runs at 73.2 tok/s and tool calls work. With 128K context and 8-bit KV, about 2.6–3.0 GB of the card stays free, with 0 GPU faults. It runs next to the Qwen 3.8 setup, which still loads at boot, with a one-command rollback. Still to prove: quality on a real coding project, and how far the context can safely grow."
+      "verdict": "<b>Adopted as the new default.</b> Thinking mode runs at 73.2 tok/s and tool calls work. With 128K context and 8-bit KV, about 2.6–3.0 GB of the card stays free, with 0 GPU faults. It runs next to the Qwen 3.8 setup, which still loads at boot, with a one-command rollback. Still to prove: quality on a real coding project, and how far the context can safely grow. (Update: on Dec 13 Rune 4 became the model that loads at boot, and the Qwen 3.8 setup was retired and parked.)"
     },
     {
       "id": "q5-vs-q6-2",
