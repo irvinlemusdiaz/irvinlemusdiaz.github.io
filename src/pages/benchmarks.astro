@@ -4,102 +4,181 @@ import BarChart from '../components/BarChart.astro';
 import data from '../data/benchmarks.json';
 
 const fmtDate = (d: string) =>
-  new Date(d + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+// A short verdict label from the bold first words of each verdict.
+function verdictTag(html: string): { text: string; tone: string } {
+  const m = html.match(/<b>(.*?)<\/b>/i);
+  const v = (m ? m[1] : '').toLowerCase();
+  if (v.includes('parked')) return { text: 'PARKED', tone: '' };
+  if (v.includes('not adopted')) return { text: 'NOT ADOPTED', tone: 'bad' };
+  if (v.includes('retired')) return { text: 'RETIRED', tone: 'bad' };
+  if (v.includes('as an option')) return { text: 'ADOPTED · OPTION', tone: 'good' };
+  if (v.includes('adopted')) return { text: 'ADOPTED', tone: 'good' };
+  if (v.includes('kept')) return { text: 'KEPT', tone: '' };
+  if (v.includes('stayed')) return { text: 'STAYED', tone: '' };
+  if (v.includes('lesson')) return { text: 'LESSON', tone: '' };
+  return { text: 'RESULT', tone: '' };
+}
+
+const latest = data.experiments[0];
+const latestTag = verdictTag(latest.verdict);
 ---
 
 <Base
-  title="Intel Arc Pro B70 LLM benchmarks — Irvin Lemus Diaz"
-  description="Real-world local LLM benchmarks on an Intel Arc Pro B70 (32 GB): llama.cpp SYCL vs vLLM, quantization, MTP, flash attention, KV cache and vision, with the exact setup for each run."
+  title="Intel Arc Pro B70 LLM benchmarks · irvin.lab"
+  description="Real-world local LLM benchmarks on an Intel Arc Pro B70 (32 GB): Qwen 4 vs Qwen 3.8, llama.cpp SYCL vs vLLM, quantization, MTP, flash attention, KV cache and vision, with the exact setup for every run."
 >
-  <section class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Homelab · Rune AI</span>
-      <h1>Arc Pro B70 benchmarks.</h1>
-      <p class="lede">
-        Not many people have published numbers for Intel's Arc Pro B70, so here are mine: a 27B model serving my
-        self-hosted assistant, Rune, over a Thunderbolt eGPU. Each run lists the engine, model, and method, and why I kept or rejected the change.
-      </p>
-      <div class="meta"><span>Last updated {fmtDate(data.updated)}</span></div>
-      <div class="headline-stats">
-        {
-          data.headline.map((h) => (
-            <div class="hs">
-              <div class="n">{h.n}</div>
-              <div class="l">{h.l}</div>
-            </div>
-          ))
-        }
+  <div class="grid-bg">
+    <section class="page-hero" style="padding-bottom:40px">
+      <div class="wrap">
+        <p class="eyebrow">// Intel Arc Pro B70 · 32 GB · updated {fmtDate(data.updated)}</p>
+        <h1 class="h-page">Benchmarks, with the setup for every run.</h1>
+        <p class="lede">
+          Hardly anyone publishes numbers for this card, so I do. Wins, losses and the settings behind each one.
+          Single user, one request at a time.
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding-top:60px;padding-bottom:20px">
-    <div class="wrap">
-      <div class="sec-head" style="margin-bottom:26px">
-        <span class="eyebrow">The test bench</span>
-        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem)">Hardware &amp; software.</h2>
-      </div>
-      <div class="spec-grid">
+    <section class="section" style="padding-bottom:48px">
+      <div class="wrap tiles">
         {
-          data.hardware.map((s) => (
-            <div class="spec">
-              <div class="k">{s.k}</div>
-              <div class="v">{s.v}</div>
+          data.headline.map((s, i) => (
+            <div class:list={['tile', { hl: i === 0 }]}>
+              <div class="n">{s.n}</div>
+              <div class="l">{s.l}</div>
             </div>
           ))
         }
       </div>
-      <p style="margin-top:18px;color:var(--ink-soft);font-size:.95rem;max-width:820px">
-        The card sits in a Thunderbolt enclosure, which limits model <em>loading</em> speed (~3 GB/s) but not
-        generation once the model is in VRAM. Speeds are single-user, one request at a time.
+    </section>
+
+    <section class="section" style="padding-bottom:56px">
+      <div class="wrap bench-feature">
+        <div class="card" style="padding:28px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+            <div>
+              <div class:list={['verdict-tag', latestTag.tone]} style="text-align:left">LATEST · {latestTag.text} · {fmtDate(latest.date)}</div>
+              <h2 class="h-serif" style="font-size:30px;margin-top:8px">{latest.title}</h2>
+            </div>
+            <a href={`#${latest.id}`} class="mono" style="font-size:13px;padding-top:6px">full details ↓</a>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Charts for the latest experiment">
+            {
+              latest.charts.map((c, i) => (
+                <button type="button" role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>
+                  {c.title}
+                </button>
+              ))
+            }
+          </div>
+          {
+            latest.charts.map((c, i) => (
+              <div role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+                <BarChart title={c.title} unit={c.unit} bars={c.bars} higherIsBetter={c.higherIsBetter !== false} />
+              </div>
+            ))
+          }
+        </div>
+        <div class="card rig">
+          <h2 class="eyebrow">The rig</h2>
+          <dl>
+            {
+              data.hardware.map((s) => (
+                <>
+                  <dt>{s.k}</dt>
+                  <dd>{s.v}</dd>
+                </>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" style="padding-bottom:40px">
+    <div class="wrap">
+      <h2 class="h-section" style="margin-bottom:18px">Experiment log</h2>
+      <div class="log">
+        {
+          data.experiments.map((e) => {
+            const t = verdictTag(e.verdict);
+            return (
+              <a href={`#${e.id}`}>
+                <span class="d">{e.date}</span>
+                <span>{e.title}</span>
+                <span class:list={['verdict-tag', t.tone]}>{t.text}</span>
+              </a>
+            );
+          })
+        }
+      </div>
+      <p class="muted" style="margin-top:18px;font-size:15px">
+        Running a B70 too? <a href="mailto:irvin.lemus.diaz@gmail.com">Send me your numbers</a> and I'll add them with credit.
       </p>
-      <nav class="toc" aria-label="Experiments">
-        {data.experiments.map((e) => <a href={`#${e.id}`}>{e.title}</a>)}
-      </nav>
     </div>
   </section>
 
   <div class="wrap">
     {
-      data.experiments.map((e) => (
-        <article class="experiment" id={e.id}>
-          <div class="exp-head">
-            <h2>{e.title}</h2>
-            <span class="date">{fmtDate(e.date)}</span>
-          </div>
-          <p class="summary">{e.summary}</p>
-          <p class="setup">
-            <strong>Engine:</strong> <code>{e.setup.engine}</code> · <strong>Model:</strong> <code>{e.setup.model}</code>
-            <br />
-            <strong>Method:</strong> {e.setup.method}
-          </p>
-          <div class="charts">
-            {e.charts.map((c) => (
-              <BarChart title={c.title} unit={c.unit} bars={c.bars} higherIsBetter={c.higherIsBetter !== false} />
-            ))}
-          </div>
-          <div class="verdict" set:html={e.verdict} />
-        </article>
-      ))
+      data.experiments.map((e) => {
+        const t = verdictTag(e.verdict);
+        return (
+          <article class="experiment" id={e.id}>
+            <div class="head">
+              <h2>{e.title}</h2>
+              <span class:list={['verdict-tag', t.tone]}>
+                {t.text} · {fmtDate(e.date)}
+              </span>
+            </div>
+            <p class="summary">{e.summary}</p>
+            <p class="setup">
+              <strong>Engine:</strong> <code>{e.setup.engine}</code>
+              <br />
+              <strong>Model:</strong> <code>{e.setup.model}</code>
+              <br />
+              <strong>Method:</strong> {e.setup.method}
+            </p>
+            <div class="charts">
+              {e.charts.map((c) => (
+                <BarChart title={c.title} unit={c.unit} bars={c.bars} higherIsBetter={c.higherIsBetter !== false} />
+              ))}
+            </div>
+            <div class="verdict" set:html={e.verdict} />
+          </article>
+        );
+      })
     }
   </div>
 
-  <section>
+  <section class="section">
     <div class="wrap">
-      <div class="contact-box">
+      <div class="card card-accent" style="padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
         <div>
-          <span class="eyebrow">Want this for your team?</span>
-          <h2>Need a private AI server?</h2>
-          <p class="lede">
-            I set up and tune self-hosted LLM servers: hardware choice, drivers, serving, monitoring, and
-            secure remote access, with nothing leaving your network.
-          </p>
+          <h2 class="h-serif" style="font-size:28px">Want a private AI server like this?</h2>
+          <p class="muted" style="margin:8px 0 0">Hardware choice, drivers, serving, monitoring and secure remote access, with nothing leaving your network.</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
-          <a href="/#contact" class="btn">Let's talk →</a>
-          <a href="/projects/rune-ai/" class="btn outline">See the Rune AI project</a>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="/hire/" class="btn btn-primary">Let's talk →</a>
+          <a href="/projects/rune-ai/" class="btn btn-ghost">The Rune AI project</a>
         </div>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !on;
+      });
+    }),
+  );
+</script>

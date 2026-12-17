@@ -1,40 +1,158 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getPosts, seriesInfo, seriesPosts, longDate } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, posts } }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const { post, posts } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const series = seriesInfo(post.data.series);
+const parts = post.data.series ? seriesPosts(posts, post.data.series) : [];
+const idx = parts.findIndex((p) => p.id === post.id);
+const prev = idx > 0 ? parts[idx - 1] : undefined;
+const next = idx >= 0 && idx < parts.length - 1 ? parts[idx + 1] : undefined;
+const feed = post.data.series ? `/series/${post.data.series}.xml` : '/rss.xml';
+const rssIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg>';
 ---
 
-<Base title={`${post.data.title} — Irvin Lemus Diaz`} description={post.data.description}>
-  <section class="page-hero">
-    <div class="wrap" style="max-width:900px">
-      <a href="/blog/" class="eyebrow">Blog</a>
-      <h1 style="font-size:clamp(2.2rem,5.5vw,3.8rem)">{post.data.title}</h1>
-      <p class="lede">{post.data.description}</p>
-      <div class="meta">
-        <span>{fmt(post.data.date)}</span>
-        {post.data.updated && <span>· Updated {fmt(post.data.updated)}</span>}
-        {post.data.draft && <span class="draft-badge">DRAFT</span>}
-        <div class="tag-row">
-          {post.data.tags.map((t) => <span class="tag-chip">{t}</span>)}
+<Base title={`${post.data.title} · irvin.lab`} description={post.data.description} article progress>
+  <div class="wrap post-layout">
+    <aside class="post-rail">
+      <a href="/blog/" class="mono" style="font-size:13px;color:var(--faint)">← All lab notes</a>
+      {
+        toc.length > 0 && (
+          <>
+            <div class="label toc">ON THIS PAGE</div>
+            <ul>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </aside>
+
+    <article>
+      {
+        series && parts.length > 0 && idx >= 0 && (
+          <details class="card series-banner">
+            <summary>
+              <span>
+                <span class="status in-progress" style="display:block">
+                  SERIES · PART {post.data.part} OF {parts.length}
+                </span>
+                <span style="font-weight:600;font-size:16px;display:block;margin-top:4px">{series.title}</span>
+              </span>
+              <span class="pips" aria-hidden="true">
+                {parts.map((_, i) => <span class:list={{ todo: i > idx }} />)}
+              </span>
+            </summary>
+            <ol>
+              {parts.map((p) =>
+                p.id === post.id ? (
+                  <li class="here">
+                    {p.data.title} <span style="color:var(--link)">· you're here</span>
+                  </li>
+                ) : (
+                  <li>
+                    <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+                  </li>
+                ),
+              )}
+            </ol>
+          </details>
+        )
+      }
+
+      <div class="post-meta">
+        {longDate(post.data.date)}
+        {post.data.updated && ` · updated ${longDate(post.data.updated)}`}
+        {post.data.tags.length > 0 && ` · ${post.data.tags.join(' · ')}`}
+        {post.data.draft && ' · DRAFT'}
+      </div>
+      <h1 class="post-title h-serif">{post.data.title}</h1>
+      <p class="post-dek">{post.data.description}</p>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        series && idx >= 0 && (
+          <nav class="post-nav" aria-label="Series navigation">
+            {prev ? (
+              <a href={`/blog/${prev.id}/`}>
+                <div class="k">← PART {prev.data.part}</div>
+                <div class="v">{prev.data.title}</div>
+              </a>
+            ) : (
+              <div class="pending">
+                <div class="k">START OF THE SERIES</div>
+                <div class="v" style="font-weight:400">{series.title}</div>
+              </div>
+            )}
+            {next ? (
+              <a href={`/blog/${next.id}/`} class="next">
+                <div class="k">PART {next.data.part} →</div>
+                <div class="v">{next.data.title}</div>
+              </a>
+            ) : (
+              <div class="next pending">
+                <div class="k">PART {parts.length + 1} →</div>
+                <div class="v" style="font-weight:400">Coming soon. Follow the feed to catch it.</div>
+              </div>
+            )}
+          </nav>
+        )
+      }
+
+      <div class="card card-accent rss-box" style="margin-top:24px">
+        <span class="rss-icon" set:html={rssIcon} />
+        <div>
+          <strong>{series ? 'Get the next part in your feed reader' : 'Get new lab notes in your feed reader'}</strong>
+          <p>No email, no tracking.</p>
+        </div>
+        <div class="rss-links">
+          <a href={feed} class="primary">{series ? `series/${post.data.series}.xml` : 'rss.xml'}</a>
+          {series && <a href="/rss.xml">rss.xml</a>}
         </div>
       </div>
-    </div>
-  </section>
-  <div class="wrap" style="max-width:900px">
-    <article class="prose">
-      <Content />
-      <hr />
-      <p>
-        Want something like this built or set up for you? <a href="/#contact">Get in touch</a>.
-      </p>
     </article>
+
+    <aside class="post-aside">
+      <div class="card" style="padding:18px;font-size:14px;line-height:1.55;color:var(--muted)">
+        <div class="mono faint" style="font-size:12px;letter-spacing:.06em;margin-bottom:8px">FOR CLIENTS</div>
+        Need something like this built or set up for you? <a href="/hire/" style="font-weight:600">Let's talk →</a>
+      </div>
+    </aside>
   </div>
 </Base>
+
+<script>
+  // Highlight the section you're reading in "On this page"
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.post-rail ul a'));
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+  if ('IntersectionObserver' in window && targets.length) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+          }
+        });
+      },
+      { rootMargin: '0px 0px -70% 0px' },
+    );
+    targets.forEach((t) => obs.observe(t));
+  }
+</script>
