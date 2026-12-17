@@ -51,6 +51,10 @@ This is the "THIS IS HUGE" part. Rune doesn't just call one tool and stop.
 - **At the same time:** if a question needs three things, it asks for all three at once. In one of my first live tests it checked the server, searched my saved chats and saved a new memory, in a single round.
 - **In a chain:** it can look at what came back and decide what to do next, up to 8 rounds in a row. Search the web, pick the best results, read those pages, then answer with sources.
 
+Here I asked it to check my server for updates and read the recent logs. Once I tapped approve, it ran both tools at once and wrapped both results into one answer:
+
+![RuneAI on Android: Rune runs check_apt_updates and service_logs in the same turn, reports 34 pending updates and healthy logs, then declines to apply the updates because its server actions only include a read-only check](/images/rune-tools-2.png)
+
 While it works, little pills show up under its reply, like **Searched the web ▸** or **Ran Python ▸**. Tap one to see exactly what it did. I like that a lot: nothing is hidden.
 
 ## Rune helped build itself
@@ -75,6 +79,12 @@ Giving an AI tools means thinking about what could go wrong. Here's what I did:
 - **Anything that changes something asks first.** Drawing a picture, saving a note or running a server job pops up an approve-or-skip card. Notes can only be added to one inbox folder.
 - **Server jobs come from a short, fixed list.** Rune can't type whatever it wants into my server. Secret keys are blanked out of the logs before Rune sees them.
 - **Nothing gets logged.** The tools service doesn't record my searches or the pages Rune reads.
+
+You can see the server-job rule working in the screenshot above. Rune offered to apply the updates, but when I said "apply the updates," it said no. The only update job on its list is a read-only check, so it handed me the commands to run myself. It knows its own limits, even when it's thinking to itself:
+
+![Rune checks for updates, finds none, and its visible thinking notes that it can't apply updates anyway](/images/rune-tools-1.png)
+
+That's exactly what I want from something with access to my server: helpful, but on a short leash.
 
 ## What I learned
 
