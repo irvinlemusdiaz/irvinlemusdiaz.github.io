@@ -7,6 +7,8 @@ export interface SeriesInfo {
   title: string;
   short: string;
   description: string;
+  /** Post ids in reading order. A post can also set `series:` and `part:` in its frontmatter instead. */
+  posts?: string[];
 }
 
 const SERIES = seriesData as Record<string, SeriesInfo>;
@@ -14,6 +16,16 @@ const SERIES = seriesData as Record<string, SeriesInfo>;
 /** Published posts (drafts too when running `npm run dev`), newest first. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
+  // Fill in series + part from src/data/series.json for posts that don't set them in frontmatter.
+  for (const [id, info] of Object.entries(SERIES)) {
+    (info.posts ?? []).forEach((postId, i) => {
+      const p = posts.find((x) => x.id === postId);
+      if (p && !p.data.series) {
+        p.data.series = id;
+        p.data.part = i + 1;
+      }
+    });
+  }
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import series from '../../data/series.json';
+import { getPosts, seriesPosts } from '../../lib/site';
 
 // One feed per series: /series/rune.xml, /series/godot-apps.xml
 export function getStaticPaths() {
@@ -10,9 +10,9 @@ export function getStaticPaths() {
 export async function GET(context) {
   const id = context.params.series;
   const info = series[id];
-  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.series === id)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const posts = seriesPosts(await getPosts(), id)
+    .filter((p) => !p.data.draft)
+    .reverse(); // newest part first, like most feeds
   return rss({
     title: `irvin.lab: ${info.title}`,
     description: info.description,
