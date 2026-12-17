@@ -2,7 +2,7 @@
 title: Rune AI
 summary: A self-hosted AI assistant on an Intel Arc Pro B70, with a Godot Android app, image generation, monitoring, and phone alerts. Built as a private fallback for coding when cloud rate limits hit.
 kind: Homelab + Android App
-stack: [llama.cpp, Qwen 4, vLLM, SYCL, Ubuntu, llama-swap, ComfyUI, Godot 4.7, Tailscale]
+stack: [llama.cpp, Qwen 4, vLLM, SYCL, Ubuntu, llama-swap, ComfyUI, SearXNG, Docker, Godot 4.7, Tailscale]
 status: in-progress
 order: 1
 color: ink
@@ -17,9 +17,10 @@ It started as a fallback for game-dev coding when cloud rate limits hit. It grew
 ## What's in it
 
 - **Model serving:** llama.cpp built for Intel's SYCL / Level Zero backend, behind **llama-swap**, so one port serves several model configurations and swaps them on demand. A needle test proved Rune can find a single fact 113K tokens deep. (A 192K "Deep" mode was retired after it crashed on the same test: it didn't have enough free card memory.)
-- **Rune 4:** Qwen4-35B-A3B, a mixture-of-experts model with only about 3.8B parameters active per token. Its 20 GB Engram table lives in system RAM, leaving the card free for the model, context and vision. **87.5 tok/s** writing, about 2,400 tok/s reading, pictures in 1.4 s, and a 14 s swap. It runs on its own llama.cpp build next to the Qwen 3.8 setup, with a one-command rollback.
-- **Rune Fast:** a second engine for Qwen 3.8, vLLM with a 4-bit model and 4-token MTP, at about 60 tok/s. It was parked after GPU faults during start-up, then came back after a host firmware update, most likely thanks to its Thunderbolt 4 power-negotiation fix: 15 clean starts out of 15.
-- **Coding clients:** Continue and Qwen Code in VS Code, with Rune for quick questions and Rune Fast for long sessions.
+- **Rune 4:** Qwen4-35B-A3B, a mixture-of-experts model with only about 3.8B parameters active per token. Its 20 GB Engram table lives in system RAM, leaving the card free for the model, context and vision. **87.5 tok/s** writing, about 2,400 tok/s reading, pictures in 1.4 s, and a 14 s swap. It runs on its own llama.cpp build. The Qwen 3.8 setup has since been retired and parked, not deleted, with a one-command way back.
+- **Rune Fast:** a second engine for Qwen 3.8, vLLM with a 4-bit model and 4-token MTP, at about 60 tok/s. It was parked after GPU faults during start-up, then came back after a host firmware update, most likely thanks to its Thunderbolt 4 power-negotiation fix: 15 clean starts out of 15. (Parked along with Qwen 3.8.)
+- **Coding clients:** Continue and Qwen Code in VS Code, both running Rune 4.
+- **Tools:** Rune can call tools, several at once and up to 8 rounds in a row: private web search (a SearXNG instance only the server can reach), a hardened web page reader, sandboxed Python with no internet, search and notes in my Obsidian vault, its own server's status, logs and a short list of maintenance jobs. Anything that changes something asks for approval first. Rune 4 helped build these tools itself, through Qwen Code.
 - **Speed work:** flash attention, multi-token prediction, an 8-bit KV cache and GPU vision, each one measured before it was kept. The numbers are on the [benchmarks page](/benchmarks/).
 - **Image generation:** ComfyUI + Z-Image Turbo on the same card, about 6.5 s per 1024×1024 image, swapped in automatically when an image is requested.
 - **Self-healing:** a start gate and watchdog make sure the model never silently loads on the wrong GPU, plus a fix for the driver power-management bug that caused the card to drop off Thunderbolt.
@@ -33,6 +34,9 @@ Instead of installing a third-party client, I built **RuneAI** in Godot 4.7 for 
 - Send photos for Rune to read, generate images, and restyle a photo from a prompt
 - A live server-status dot and panel fed by the dashboard's API
 - Saved chats, and pictures saved straight to the phone's gallery
+- Tool calling, with a live pill for each tool Rune uses and approve-or-skip cards for anything that changes something
+- Lasting memories across chats, file attachments (PDF, Office, code), and a picture gallery
+- Answer-ready notifications, so Rune keeps working while the app is in the background
 
 Each feature was tested in Godot against stand-in servers before going onto the phone.
 
