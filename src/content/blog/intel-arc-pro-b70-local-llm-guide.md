@@ -146,12 +146,14 @@ export GGML_SYCL_ENABLE_VMM=0
 
 ./build/bin/llama-server \
   -m ~/models/qwen4-35b/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --ple ~/models/qwen4-35b/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file \
   --mmproj ~/models/qwen4-35b/mmproj-F16.gguf \
-  --main-gpu 0 -sm none -ngl 999 \
-  -c 131072 -fa 1 --batch-size 2048 --ubatch-size 2048 \
-  --cache-type-k q8_0 --cache-type-v q8_0 \
+  --main-gpu 0 -sm none -ngl 999 -ot per_layer_token_embd=CPU \
+  -c 131072 --cache-type-k q8_0 --cache-type-v q8_0 \
+  --batch-size 2048 --ubatch-size 2048 --parallel 1 \
+  -fa on --jinja \
   --spec-type draft-mtp --spec-draft-n-max 2 \
-  --parallel 1
+  --reasoning-budget 20000
 ```
 
 What each setting does, and what it did on my card:
@@ -161,15 +163,16 @@ What each setting does, and what it did on my card:
 | `--main-gpu 0 -sm none` | Puts all the work on device 0 (the B70) and never splits it to the built-in GPU | **1.9 → 20 tok/s.** The most important line here. |
 | `-ngl 999` | Loads every layer of the model onto the card | Keeps it off the much slower CPU |
 | `-c 131072` | The **context window**: how much the model can hold in its head at once (128K tokens) | Bigger needs more card memory. See below. |
-| `-fa 1` + `--ubatch-size 2048` | **Flash attention**, a faster way to process long prompts, with bigger chunks | Prompt reading +50% in real use, about 2.2 GB less memory |
+| `-fa on` + `--ubatch-size 2048` | **Flash attention**, a faster way to process long prompts, with bigger chunks | Prompt reading +50% in real use, about 2.2 GB less memory |
 | `--cache-type-k/v q8_0` | Stores the conversation memory (the **KV cache**) at 8-bit instead of 16-bit | Frees about 3.6 GB, enough to run vision on the card |
 | `--spec-type draft-mtp --spec-draft-n-max 2` | **Multi-token prediction**: a tiny built-in "guesser" drafts the next words and the model checks them | 75.9 → **87.5 tok/s** on Qwen 4, with 88% of guesses kept |
+| `--ple` + `-ot per_layer_token_embd=CPU` | Loads Qwen 4's 20 GB lookup table (the **Engram**) and keeps it in system RAM instead of on the card | Leaves the card's memory for the model, the context and vision |
 | `--mmproj` | The vision file, so it can read pictures | Running vision on the card made pictures ~5× faster (20 s → 4.3 s with Qwen 3.8). Qwen 4 reads one in 1.4 s. |
+| `--jinja` | Uses the model's own chat template | Needed for tool calling (letting the model use tools like web search) |
+| `--reasoning-budget 20000` | Caps how long the model can "think" before it must answer | Stops endless thinking loops like the one that sank Q4_0 |
 | `GGML_SYCL_ENABLE_VMM=0` | Uses llama.cpp's older memory pool | Fixed a crash on real prompts after oneAPI 2026.2 |
 
-**Qwen 4's lookup table** goes in system RAM, not on the card. That takes two more settings: `--ple` pointed at the Engram file, and `-ot per_layer_token_embd=CPU` so that table stays off the card. This is why system RAM matters for this model.
-
-<!-- TODO before publishing: Irvin to confirm the exact --ple argument and -fa form from the qwen4-35b entry in his llama-swap config. -->
+These are the exact settings my server runs. If you're on a dense model like Qwen3.8-27B instead, leave out `--ple` and `-ot per_layer_token_embd=CPU`: those two only exist for Qwen 4's lookup table, and they're why system RAM matters for this model.
 
 Once it says it's listening, test it from the same machine:
 
