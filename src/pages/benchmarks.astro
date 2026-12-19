@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import BarChart from '../components/BarChart.astro';
 import data from '../data/benchmarks.json';
+import { breadcrumbs, webPage, PERSON_ID } from '../lib/schema';
 
 const fmtDate = (d: string) =>
   new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -22,12 +23,22 @@ function verdictTag(html: string): { text: string; tone: string } {
 }
 
 const latest = data.experiments[0];
+const schema = [
+  webPage('WebPage', '/benchmarks/', 'Intel Arc Pro B70 LLM benchmarks', 'Real-world local LLM benchmarks on an Intel Arc Pro B70 (32 GB), with the exact setup for every run.', {
+    dateModified: new Date(data.updated + 'T12:00:00Z').toISOString(),
+    author: { '@id': PERSON_ID },
+    about: ['Intel Arc Pro B70', 'llama.cpp', 'vLLM', 'Local LLM inference'],
+  }),
+  breadcrumbs([{ name: 'Benchmarks', path: '/benchmarks/' }]),
+];
 const latestTag = verdictTag(latest.verdict);
 ---
 
 <Base
   title="Intel Arc Pro B70 LLM benchmarks · irvin.lab"
-  description="Real-world local LLM benchmarks on an Intel Arc Pro B70 (32 GB): Qwen 4 vs Qwen 3.8, llama.cpp SYCL vs vLLM, quantization, MTP, flash attention, KV cache and vision, with the exact setup for every run."
+  description="Real-world local LLM benchmarks on an Intel Arc Pro B70 (32 GB): Qwen 4 vs Qwen 3.8, llama.cpp SYCL vs vLLM, quantization and more, with every setup."
+  image="/og/benchmarks.png"
+  schema={schema}
 >
   <div class="grid-bg">
     <section class="page-hero" style="padding-bottom:40px">

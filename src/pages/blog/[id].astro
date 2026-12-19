@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getPosts, seriesInfo, seriesPosts, longDate } from '../../lib/site';
+import { abs, breadcrumbs, PERSON_ID, BLOG_ID } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,10 +18,36 @@ const idx = parts.findIndex((p) => p.id === post.id);
 const prev = idx > 0 ? parts[idx - 1] : undefined;
 const next = idx >= 0 && idx < parts.length - 1 ? parts[idx + 1] : undefined;
 const feed = post.data.series ? `/series/${post.data.series}.xml` : '/rss.xml';
+const url = `/blog/${post.id}/`;
+// Search results use the shorter SEO title/description when a post has one; the page itself keeps the original.
+const metaTitle = post.data.seoTitle ?? post.data.title;
+const metaDescription = post.data.seoDescription ?? post.data.description;
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${abs(url)}#article`,
+    headline: post.data.title,
+    description: metaDescription,
+    url: abs(url),
+    mainEntityOfPage: abs(url),
+    datePublished: post.data.date.toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    isPartOf: { '@id': BLOG_ID },
+    image: abs(`/og/blog/${post.id}.png`),
+    keywords: post.data.tags.join(', '),
+    inLanguage: 'en-US',
+  },
+  breadcrumbs([
+    { name: 'Lab notes', path: '/blog/' },
+    { name: post.data.title, path: url },
+  ]),
+];
 const rssIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg>';
 ---
 
-<Base title={`${post.data.title} · irvin.lab`} description={post.data.description} article progress>
+<Base title={`${metaTitle} · irvin.lab`} description={metaDescription} image={`/og/blog/${post.id}.png`} article progress schema={schema}>
   <div class="wrap post-layout">
     <aside class="post-rail">
       <a href="/blog/" class="mono" style="font-size:13px;color:var(--faint)">← All lab notes</a>

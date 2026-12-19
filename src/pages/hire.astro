@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { breadcrumbs, webPage, PERSON_ID } from '../lib/schema';
 
 const kinds = ['An app', 'Automation', 'A custom tool', 'A private AI server'];
 const faq = [
@@ -9,12 +10,19 @@ const faq = [
   ['What if I need changes after launch?', 'Minor fixes after launch are on me, and I am available for future updates or new features at a fair rate.'],
   ['Do you work with non-technical clients?', 'Absolutely. I keep jargon out of our conversations and make sure you always know what is happening with your project and why.'],
 ];
+const schema = [
+  webPage('ProfilePage', '/hire/', 'Work with Irvin Lemus Diaz', 'Freelance Godot apps, Python automation, custom tools and private AI servers.', {
+    mainEntity: { '@id': PERSON_ID },
+  }),
+  breadcrumbs([{ name: 'Work with me', path: '/hire/' }]),
+];
 ---
 
 <Base
-  title="Work with me · irvin.lab"
+  title="Hire a freelance Godot & Python developer · irvin.lab"
   description="Hire Irvin Lemus Diaz for Godot apps, Python automation, custom tools and private AI servers. Fixed quotes, weekly updates, and you own the code."
   hideFootCta
+  schema={schema}
 >
   <section class="page-hero">
     <div class="wrap hire-grid">

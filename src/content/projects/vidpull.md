@@ -1,6 +1,10 @@
 ---
 title: VidPull
 summary: A desktop video downloader with a Godot UI and a Python/FastAPI backend bundled into one .exe. Paste a URL, pick a quality, get the file. No Python install needed.
+seoTitle: "VidPull: desktop video downloader built with Godot and Python"
+seoDescription: "A desktop video downloader: Godot UI plus a Python/FastAPI backend in one .exe. Paste a URL, pick a quality, get the file. No Python install needed."
+category: MultimediaApplication
+os: Windows
 kind: Custom Tool
 stack: [Godot 4.6, Python, FastAPI, yt-dlp, ffmpeg, PyInstaller]
 status: released

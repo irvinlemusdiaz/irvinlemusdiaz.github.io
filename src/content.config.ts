@@ -12,6 +12,9 @@ const blog = defineCollection({
     // Optional series, e.g. series: rune + part: 3 (series titles live in src/data/series.json)
     series: z.string().optional(),
     part: z.number().optional(),
+    // Optional search overrides: a sharper <title> and a meta description under ~155 characters
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     // Drafts show up with `npm run dev` but are left out of the live site.
     draft: z.boolean().default(false),
   }),
@@ -29,6 +32,12 @@ const projects = defineCollection({
     color: z.enum(['blue', 'coral', 'lime', 'ink']).default('blue'),
     link: z.string().optional(), // download / repo link
     linkLabel: z.string().optional(),
+    // Search: schema.org applicationCategory (e.g. EducationalApplication) and operating system (e.g. "Windows")
+    category: z.string().optional(),
+    os: z.string().optional(),
+    // Optional search overrides: a descriptive <title> and a meta description under ~155 characters
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     // Optional playable web build in public/games/<folder>/index.html
     godotEmbed: z.string().optional(),
     screenshots: z

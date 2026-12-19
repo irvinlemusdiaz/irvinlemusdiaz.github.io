@@ -1,0 +1,5 @@
+# irvin.lab: everything is public, crawl away.
+User-agent: *
+Allow: /
+
+Sitemap: https://irvinlemusdiaz.com/sitemap-index.xml

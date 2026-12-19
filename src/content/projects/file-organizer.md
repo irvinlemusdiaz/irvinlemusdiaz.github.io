@@ -1,6 +1,9 @@
 ---
 title: File Organizer
 summary: A Python CLI that sorts messy folders into category subfolders. Dry-run by default, never overwrites, safe to run on a schedule, and covered by 18 pytest cases.
+seoTitle: "File Organizer: a safe Python CLI that sorts messy folders"
+seoDescription: "A Python CLI that sorts messy folders into category subfolders. Dry-run by default, never overwrites, safe on a schedule, tested with 18 pytest cases."
+category: DeveloperApplication
 kind: Automation
 stack: [Python, click, rich, PyYAML, pytest]
 status: released

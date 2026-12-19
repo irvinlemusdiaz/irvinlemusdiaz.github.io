@@ -1,6 +1,8 @@
 ---
 title: "Rune Built Its Own Toolbox (One Failed Test at a Time)"
 description: "Until this week, my local AI could only talk. Now it searches the web, runs code, reads my notes and checks on its own server, and it helped build those tools itself."
+seoTitle: "Giving a local Qwen LLM tool calling: Rune built its own toolbox"
+seoDescription: "My local AI could only talk. Now it searches the web, runs code, reads my notes and checks its own server, and it helped build those tools itself."
 date: 2026-12-16
 tags: [homelab, rune-ai, godot, android, qwen, tool-calling, beginners]
 draft: false
