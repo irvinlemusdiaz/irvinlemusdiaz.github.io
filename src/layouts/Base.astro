@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { website, person, toJsonLd, type Node } from '../lib/schema';
 
 interface Props {
   title?: string;
@@ -11,6 +12,8 @@ interface Props {
   progress?: boolean;
   /** Hide the "Have a project in mind?" band in the footer. */
   hideFootCta?: boolean;
+  /** Extra structured-data nodes for this page (the site and person are always included). */
+  schema?: Node[];
 }
 
 const {
@@ -20,6 +23,7 @@ const {
   article = false,
   progress = false,
   hideFootCta = false,
+  schema = [],
 } = Astro.props;
 
 const path = Astro.url.pathname;
@@ -27,6 +31,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefine
 const canonical = new URL(path, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
 const year = new Date().getFullYear();
+const jsonLd = toJsonLd([website, person, ...schema]);
 ---
 
 <!doctype html>
@@ -49,6 +54,7 @@ const year = new Date().getFullYear();
     {ogImage && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="theme-color" content="#1a1714" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
       (function () {
         var t = null;

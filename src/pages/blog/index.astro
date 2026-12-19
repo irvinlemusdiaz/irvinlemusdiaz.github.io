@@ -1,11 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getPosts, allSeries, seriesPosts, postLabel, isoDate } from '../../lib/site';
+import { abs, breadcrumbs, PERSON_ID, BLOG_ID, WEBSITE_ID } from '../../lib/schema';
 
 const posts = await getPosts();
 const series = allSeries()
   .map(([id, info]) => ({ id, info, parts: seriesPosts(posts, id) }))
   .filter((s) => s.parts.length > 0);
+
+const schema = [
+  {
+    '@type': 'Blog',
+    '@id': BLOG_ID,
+    url: abs('/blog/'),
+    name: 'irvin.lab lab notes',
+    description: 'Write-ups on a self-hosted AI on an Intel Arc Pro B70, benchmarks, and free Godot apps.',
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+    inLanguage: 'en-US',
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      url: abs(`/blog/${p.id}/`),
+      datePublished: p.data.date.toISOString(),
+    })),
+  },
+  breadcrumbs([{ name: 'Lab notes', path: '/blog/' }]),
+];
 
 // Topic filters: each one matches posts that carry its tag.
 const filters = [
@@ -19,6 +41,7 @@ const filters = [
 <Base
   title="Lab notes · irvin.lab"
   description="Write-ups on the Rune AI homelab, Intel Arc Pro B70 experiments and free Godot apps. Written for beginners, with the real numbers."
+  schema={schema}
 >
   <section class="page-hero ruled">
     <div class="wrap page-hero-grid">

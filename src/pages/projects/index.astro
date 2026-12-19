@@ -2,14 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import bench from '../../data/benchmarks.json';
+import { abs, breadcrumbs, webPage } from '../../lib/schema';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const [feature, ...rest] = projects;
 const released = projects.filter((p) => p.data.status === 'released').length;
+const schema = [
+  webPage('CollectionPage', '/projects/', 'Projects', 'Godot apps, Python tools and a self-hosted AI server by Irvin Lemus Diaz.', {
+    hasPart: projects.map((p) => ({ '@type': 'SoftwareApplication', name: p.data.title, url: abs(`/projects/${p.id}/`) })),
+  }),
+  breadcrumbs([{ name: 'Projects', path: '/projects/' }]),
+];
 const statusLabel = (s: string) => ({ released: 'RELEASED', 'in-progress': 'IN PROGRESS', 'coming-soon': 'COMING SOON' })[s] ?? s;
 ---
 
-<Base title="Projects · irvin.lab" description="Godot desktop and Android apps, Python automation, and a self-hosted AI server, each with a write-up of how it was built.">
+<Base title="Projects · irvin.lab" description="Godot desktop and Android apps, Python automation, and a self-hosted AI server, each with a write-up of how it was built." schema={schema}>
   <section class="page-hero" style="padding-bottom:44px">
     <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap">
       <div>
