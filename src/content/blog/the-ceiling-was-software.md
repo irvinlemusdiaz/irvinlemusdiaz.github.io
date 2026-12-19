@@ -109,3 +109,5 @@ Slightly off is a lot better than completely wrong. Most tech CEOs would kill fo
 Two weeks ago I thought I'd found the limit of this card. I hadn't. The ceiling was software. The limits, imagination.
 
 If you're running a B70, or any budget card, and you've tried Qwen 4, [send me your numbers](mailto:irvin.lemus.diaz@gmail.com). I'll add them to the benchmarks with credit.
+
+*Setting up your own B70? I've put everything from this series in order in a [step-by-step beginner's guide](/blog/intel-arc-pro-b70-local-llm-guide/).*

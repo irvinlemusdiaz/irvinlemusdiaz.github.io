@@ -14,7 +14,7 @@ linkLabel: See the benchmarks
 
 Rune is my own AI assistant, running entirely on my hardware: a small headless Ubuntu server (Intel Core Ultra 7, 64 GB RAM) with an **Intel Arc Pro B70 (32 GB)** in a Thunderbolt eGPU enclosure. Its default model is now **Rune 4** (Qwen4-35B-A3B) at 128K context, writing at about 87 tok/s, and it's reachable from my PC, my phone, and from outside the house, without anything leaving my network.
 
-It started as a fallback for game-dev coding when cloud rate limits hit. It grew into a generalist assistant with its own phone app.
+It started as a fallback for game-dev coding when cloud rate limits hit. It grew into a generalist assistant with its own phone app. Want to build something like it? My [step-by-step guide](/blog/intel-arc-pro-b70-local-llm-guide/) covers the setup.
 
 ## What's in it
 

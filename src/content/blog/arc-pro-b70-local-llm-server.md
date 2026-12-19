@@ -51,3 +51,5 @@ Two of these surprised me:
 - Keep a dated backup of every config change. Every experiment above was one `cp` away from rolling back.
 
 Next up: a needle-in-a-haystack test at ~200K context, and testing Rune Fast with long contexts, thinking on, and pictures.
+
+*Setting up your own B70? I've put everything from this series in order in a [step-by-step beginner's guide](/blog/intel-arc-pro-b70-local-llm-guide/).*

@@ -110,3 +110,5 @@ Right now it's a dream. One day it'll be reality. For now, the eGPU works, and a
 There still aren't many people publishing results for this card. If you're running an Arc Pro B70, especially over Thunderbolt or OCuLink, **email me your build and your numbers** at [irvin.lemus.diaz@gmail.com](mailto:irvin.lemus.diaz@gmail.com). I'll add them to this post, with credit.
 
 All my measurements, with the exact setup for each run, are on the [benchmarks page](/benchmarks/).
+
+*Setting up your own B70? I've put everything from this series in order in a [step-by-step beginner's guide](/blog/intel-arc-pro-b70-local-llm-guide/).*

@@ -107,3 +107,5 @@ Rune's raw speed is maxed out for now, so the next gains come from *how* I use i
 Then the big test: having Rune **build a web app entirely by itself.** Local models aren't just a hobby or bragging rights. I want to prove that a dev pushed hard enough knows no limits, and that even a budget card can do real work.
 
 If you're running a B70 or another budget card and want to compare notes, [send me your numbers](mailto:irvin.lemus.diaz@gmail.com). I'll add them to the benchmarks with credit.
+
+*Setting up your own B70? I've put everything from this series in order in a [step-by-step beginner's guide](/blog/intel-arc-pro-b70-local-llm-guide/).*
