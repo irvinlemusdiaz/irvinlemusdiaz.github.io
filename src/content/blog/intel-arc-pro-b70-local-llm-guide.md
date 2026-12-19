@@ -5,7 +5,7 @@ seoTitle: "Intel Arc Pro B70 local LLM setup: a beginner's guide"
 seoDescription: "Set up a private AI server on one Intel Arc Pro B70 with llama.cpp on Linux: parts, build steps, the settings that matter, and fixes for common problems."
 date: 2026-12-19
 tags: [homelab, intel-arc, llama.cpp, rune-ai, beginners, guide]
-draft: true
+draft: false
 ---
 
 When I started building **Rune**, my self-hosted AI assistant, I couldn't find one guide that took me from "I have this card" to "it answers my questions, fast, every day." So this is the guide I wish I'd had.
