@@ -1,6 +1,8 @@
 ---
 title: "Ten for Ten: How a BIOS Update Brought vLLM Back"
 description: "A week ago I parked vLLM on my Intel Arc Pro B70 because it kept crashing on start-up. One firmware update later it went 15 for 15 and now writes at ~60 tokens/s, almost double my old setup."
+seoTitle: "Ten for Ten: a BIOS update fixed vLLM on the Intel Arc Pro B70"
+seoDescription: "vLLM kept crashing on start-up on my Intel Arc Pro B70. After a BIOS update it went 15 for 15 and now writes at ~60 tokens/s, almost double my old setup."
 date: 2026-11-22
 tags: [homelab, intel-arc, vllm, rune-ai]
 draft: false

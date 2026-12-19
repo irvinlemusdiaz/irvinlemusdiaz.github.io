@@ -1,6 +1,8 @@
 ---
 title: "Running a 27B model on an Intel Arc Pro B70 over Thunderbolt: what actually mattered"
 description: "How I turned a small Linux box and an Arc Pro B70 eGPU into a private AI server, the three bugs that hid behind each other, and which tuning changes were worth it."
+seoTitle: "Running a 27B LLM on an Intel Arc Pro B70 eGPU: what mattered"
+seoDescription: "How I turned a small Linux box and an Intel Arc Pro B70 eGPU into a private AI server, the three bugs hiding behind each other, and what tuning helped."
 date: 2026-11-22
 tags: [homelab, intel-arc, llama.cpp, rune-ai]
 draft: false

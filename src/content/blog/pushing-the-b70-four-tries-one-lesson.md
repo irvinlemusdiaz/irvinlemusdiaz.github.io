@@ -1,6 +1,8 @@
 ---
 title: "Pushing the B70: Four Tries, One Lesson"
 description: "I spent two days trying to squeeze more speed out of my Intel Arc Pro B70. A newer llama.cpp, a bigger memory, a smaller model, more power. Almost all of it fell flat, and that's exactly why it was worth doing."
+seoTitle: "Pushing the Intel Arc Pro B70: four tries at faster local LLMs"
+seoDescription: "Two days trying to squeeze more speed from an Intel Arc Pro B70: newer llama.cpp, more memory, a smaller model, more power. Most of it flopped. Here's why."
 date: 2026-11-25
 tags: [homelab, intel-arc, llama.cpp, rune-ai, beginners]
 draft: false

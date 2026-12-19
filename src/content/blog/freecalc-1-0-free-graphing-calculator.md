@@ -1,6 +1,7 @@
 ---
 title: "FreeCalc 1.0: A Free Graphing Calculator for Every Student"
 description: "FreeCalc 1.0 is out: a free, offline graphing calculator for Windows. No account, no ads, no internet. Here's what it does, what's new, and how to get it on a school laptop in two minutes."
+seoDescription: "FreeCalc 1.0: a free, offline graphing calculator for Windows. No account, no ads, no internet. What it does, what's new, and how to install it."
 date: 2026-11-27
 tags: [freecalc, students, teachers, godot, windows]
 draft: false
