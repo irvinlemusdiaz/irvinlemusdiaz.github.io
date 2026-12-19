@@ -5,7 +5,7 @@ seoTitle: "llama.cpp SYCL crash after apt upgrade on Intel Arc: the fix"
 seoDescription: "llama.cpp crashing on Intel Arc after an update? A new oneAPI under an old build, plus the VMM pool assert. How I found it, fixed it and stopped it."
 date: 2026-12-19
 tags: [homelab, intel-arc, llama.cpp, beginners, guide, troubleshooting]
-draft: true
+draft: false
 ---
 
 My home AI server had been running happily on an **Intel Arc Pro B70** for weeks. Then, one morning, I ran `sudo apt upgrade`, the kind of routine update you do without thinking. About 380 packages.

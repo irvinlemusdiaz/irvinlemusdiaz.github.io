@@ -5,7 +5,7 @@ seoTitle: "llama.cpp not using your Intel Arc GPU (SYCL): how to fix it"
 seoDescription: "llama.cpp running on the iGPU instead of your Intel Arc card? Missing libze-dev, no GPU pinning or the render group. How to check and fix each one."
 date: 2026-12-19
 tags: [homelab, intel-arc, llama.cpp, beginners, guide, troubleshooting]
-draft: true
+draft: false
 ---
 
 When I first got llama.cpp running on my **Intel Arc Pro B70**, it worked. It just wrote at about **2 tokens per second**, which is barely faster than my CPU alone. The answers were fine. The speed was not.

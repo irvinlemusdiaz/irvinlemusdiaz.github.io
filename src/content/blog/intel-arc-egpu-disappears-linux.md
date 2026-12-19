@@ -5,7 +5,7 @@ seoTitle: "Intel Arc eGPU drops off Thunderbolt on Linux (xe): the fix"
 seoDescription: "Intel Arc eGPU vanishing from lspci on Linux? It was the xe driver's runtime power saving. The kernel messages to look for, how to recover, and the fix."
 date: 2026-12-19
 tags: [homelab, intel-arc, egpu, beginners, guide, troubleshooting]
-draft: true
+draft: false
 ---
 
 I run my **Intel Arc Pro B70** in an eGPU dock over Thunderbolt, as the GPU for my home AI server. For months it had one maddening habit: every so often, it would just **disappear**. The server would keep running, but the card was gone, and my AI model would quietly load onto the CPU instead.
