@@ -32,6 +32,7 @@ const schema = [
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     isPartOf: { '@id': BLOG_ID },
+    image: abs(`/og/blog/${post.id}.png`),
     keywords: post.data.tags.join(', '),
     inLanguage: 'en-US',
   },
@@ -43,7 +44,7 @@ const schema = [
 const rssIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg>';
 ---
 
-<Base title={`${post.data.title} · irvin.lab`} description={post.data.description} article progress schema={schema}>
+<Base title={`${post.data.title} · irvin.lab`} description={post.data.description} image={`/og/blog/${post.id}.png`} article progress schema={schema}>
   <div class="wrap post-layout">
     <aside class="post-rail">
       <a href="/blog/" class="mono" style="font-size:13px;color:var(--faint)">← All lab notes</a>

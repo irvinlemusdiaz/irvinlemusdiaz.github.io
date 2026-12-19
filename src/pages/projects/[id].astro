@@ -40,7 +40,7 @@ const schema = [
 const related = (await getPosts()).filter((p) => p.data.tags.includes(project.id));
 ---
 
-<Base title={`${data.title} · irvin.lab`} description={data.summary} schema={schema}>
+<Base title={`${data.title} · irvin.lab`} description={data.summary} image={`/og/projects/${project.id}.png`} schema={schema}>
   <section class="page-hero grid-bg" style="padding-bottom:56px">
     <div class="wrap" style="max-width:960px">
       <a href="/projects/" class="eyebrow" style="display:inline-block">← Projects · {data.kind}</a>

@@ -1,11 +1,23 @@
 ---
+// Fonts are served from this site (no Google request): Inter (interface), Source Serif 4 (reading), JetBrains Mono (labels, numbers)
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/400-italic.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/600-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 import '../styles/site.css';
 import { website, person, toJsonLd, type Node } from '../lib/schema';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Social preview image path, e.g. /og/my-post.png */
+  /** Social preview image path (1200×630). Defaults to /og/site.png. */
   image?: string;
   article?: boolean;
   /** Show the reading-progress bar under the header (posts). */
@@ -19,7 +31,7 @@ interface Props {
 const {
   title = 'irvin.lab · Irvin Lemus Diaz: Godot apps, automation & self-hosted AI',
   description = 'Freelance programmer building Godot apps, Python automation and private AI servers. Lab notes, Intel Arc Pro B70 benchmarks and projects.',
-  image,
+  image = '/og/site.png',
   article = false,
   progress = false,
   hideFootCta = false,
@@ -29,7 +41,7 @@ const {
 const path = Astro.url.pathname;
 const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefined);
 const canonical = new URL(path, Astro.site);
-const ogImage = image ? new URL(image, Astro.site).toString() : undefined;
+const ogImage = new URL(image, Astro.site).toString();
 const year = new Date().getFullYear();
 const jsonLd = toJsonLd([website, person, ...schema]);
 ---
@@ -49,10 +61,11 @@ const jsonLd = toJsonLd([website, person, ...schema]);
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta property="og:image:width" content="1200" />}
-    {ogImage && <meta property="og:image:height" content="630" />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1a1714" />
     <script is:inline type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
@@ -65,12 +78,6 @@ const jsonLd = toJsonLd([website, person, ...schema]);
         document.documentElement.setAttribute('data-theme', t);
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>
