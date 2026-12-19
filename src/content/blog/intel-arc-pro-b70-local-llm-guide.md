@@ -75,7 +75,7 @@ Finally, add your user to the `render` group, so your AI server can use the card
 sudo usermod -aG render $USER
 ```
 
-I missed this one for weeks. My model failed to load at every cold boot with `can not find preferred GPU platform`, and it only worked once I'd logged in. Log out and back in after running it.
+I missed this one at first. My model failed to load at every cold boot with `can not find preferred GPU platform`, and it only worked once I'd logged in. Log out and back in after running it.
 
 ## Step 3: Build llama.cpp for the B70
 
@@ -241,12 +241,12 @@ Two warnings from experience:
 
 | What you see | Most likely cause | Fix |
 |---|---|---|
-| About 2 tokens/s | It's running on the CPU's built-in GPU | Install `libze-dev`, rebuild, and use `--main-gpu 0 -sm none` |
+| About 2 tokens/s | It's running on the CPU's built-in GPU | Install `libze-dev`, rebuild, and use `--main-gpu 0 -sm none` ([details](/blog/llama-cpp-cant-see-intel-arc-gpu/)) |
 | Garbage or nonsense output | An old llama.cpp with an Xe2 bug | Build from the latest `master` |
 | `--list-devices` doesn't show the B70 | Built without Level Zero headers, or the card isn't on the bus | Check `lspci -nnk -d 8086:e223`, install `libze-dev`, rebuild |
-| Model won't load at boot: `can not find preferred GPU platform` | Your user isn't in the `render` group | `sudo usermod -aG render $USER` |
-| Crashes on real prompts after an update (`GGML_ASSERT` in the memory pool) | A newer oneAPI under an old build | Rebuild, and set `GGML_SYCL_ENABLE_VMM=0` |
-| The card disappears after you stop a model | Runtime power saving over Thunderbolt | The stay-awake udev rule above |
+| Model won't load at boot: `can not find preferred GPU platform` | Your user isn't in the `render` group | `sudo usermod -aG render $USER` ([details](/blog/llama-cpp-cant-see-intel-arc-gpu/)) |
+| Crashes on real prompts after an update (`GGML_ASSERT` in the memory pool) | A newer oneAPI under an old build | Rebuild, and set `GGML_SYCL_ENABLE_VMM=0` ([details](/blog/llama-cpp-crash-after-apt-upgrade-intel-arc/)) |
+| The card disappears after you stop a model | Runtime power saving over Thunderbolt | The stay-awake udev rule above ([details](/blog/intel-arc-egpu-disappears-linux/)) |
 | Out of device memory at load | Context, KV cache or MTP doesn't fit | Lower `-c`, use 8-bit KV cache, keep MTP at 2 |
 | Long sessions crash partway through | Too little free card memory | Leave about 3 GB free |
 | Prompt reading is suddenly slow | Built without `GGML_SYCL_F16=ON` | Rebuild with it |
