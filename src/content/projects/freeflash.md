@@ -1,6 +1,9 @@
 ---
 title: FreeFlash
 summary: A spaced-repetition flashcard app using the SM-2 algorithm, the same one Anki uses. Simple enough to open, study and close in under a minute.
+seoTitle: "FreeFlash: free spaced-repetition flashcard app (SM-2)"
+category: EducationalApplication
+os: Windows
 kind: Desktop App
 stack: [Godot 4.6, GDScript, JSON]
 status: coming-soon

@@ -16,11 +16,14 @@ const { Content } = await render(project);
 const statusLabel = { released: 'RELEASED', 'in-progress': 'IN PROGRESS', 'coming-soon': 'COMING SOON' }[data.status];
 const external = data.link?.startsWith('http');
 const url = `/projects/${project.id}/`;
+// Search results use the SEO title/description when a project has one; the page itself keeps the short name and summary.
+const metaTitle = data.seoTitle ?? data.title;
+const metaDescription = data.seoDescription ?? data.summary;
 const app: Record<string, unknown> = {
   '@type': 'SoftwareApplication',
   '@id': `${abs(url)}#app`,
   name: data.title,
-  description: data.summary,
+  description: metaDescription,
   url: abs(url),
   applicationCategory: data.category ?? 'UtilitiesApplication',
   author: { '@id': PERSON_ID },
@@ -40,7 +43,7 @@ const schema = [
 const related = (await getPosts()).filter((p) => p.data.tags.includes(project.id));
 ---
 
-<Base title={`${data.title} · irvin.lab`} description={data.summary} image={`/og/projects/${project.id}.png`} schema={schema}>
+<Base title={`${metaTitle} · irvin.lab`} description={metaDescription} image={`/og/projects/${project.id}.png`} schema={schema}>
   <section class="page-hero grid-bg" style="padding-bottom:56px">
     <div class="wrap" style="max-width:960px">
       <a href="/projects/" class="eyebrow" style="display:inline-block">← Projects · {data.kind}</a>

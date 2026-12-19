@@ -1,6 +1,8 @@
 ---
 title: Rune AI
 summary: A self-hosted AI assistant on an Intel Arc Pro B70, with a Godot Android app, image generation, monitoring, and phone alerts. Built as a private fallback for coding when cloud rate limits hit.
+seoTitle: "Rune AI: a self-hosted AI server on an Intel Arc Pro B70"
+seoDescription: "A self-hosted AI assistant on an Intel Arc Pro B70 with a Godot Android app, image generation, monitoring and phone alerts. A private fallback for coding."
 kind: Homelab + Android App
 stack: [llama.cpp, Qwen 4, vLLM, SYCL, Ubuntu, llama-swap, ComfyUI, SearXNG, Docker, Godot 4.7, Tailscale]
 status: in-progress

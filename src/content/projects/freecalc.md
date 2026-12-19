@@ -1,6 +1,10 @@
 ---
 title: FreeCalc
 summary: A free, offline graphing calculator for Windows, for students who can't afford a $130 calculator. No account, no ads, no internet. Version 1.0 adds inequalities, best-fit lines, integrals and saved graphs.
+seoTitle: "FreeCalc: free offline graphing calculator for Windows"
+seoDescription: "A free, offline graphing calculator for Windows for students who can't afford a $130 calculator. Inequalities, best-fit lines, integrals, saved graphs."
+category: EducationalApplication
+os: Windows
 kind: Desktop App
 stack: [Godot 4, GDScript, Windows]
 status: released
