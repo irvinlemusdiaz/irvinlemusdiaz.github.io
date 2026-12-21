@@ -3,9 +3,9 @@ title: "Every Phone Can Set an Alarm. Mine Can Set One With a Job Attached."
 description: "Rune, my local AI, can now set reminders that run a check and buzz my phone with the result, make PDF, Word and Excel files, draw charts and edit my notes."
 seoTitle: "Local LLM tools: reminders, documents and charts with Qwen"
 seoDescription: "My self-hosted AI can now set reminders that run a check and push the result to my phone, make PDF, Word and Excel files, draw charts and edit notes."
-date: 2026-12-20
+date: 2026-12-21
 tags: [homelab, rune-ai, godot, android, qwen, tool-calling, beginners]
-draft: true
+draft: false
 ---
 
 Every phone can set an alarm. That's not news.
