@@ -12,7 +12,7 @@ Every phone can set an alarm. That's not news.
 
 But this week I asked **Rune**, my self-hosted AI, to "remind me in 5 minutes to check last night's backup." It showed me a card to approve the reminder. Then it offered something better: instead of just reminding me to check, it could *do* the check when the time came and send me the answer.
 
-I said yes. Five minutes later my phone buzzed:
+I said yes. Five minutes later (more on those five minutes below), my phone buzzed:
 
 > **Backup Check**
 > Backup verdict: ok
@@ -93,6 +93,8 @@ This round was a mix of Rune and me. Rune, running through the Qwen Code coding 
 When Rune offered to attach the backup check, its reply said the reminder would "automatically" check the backup and push me the result. My first reaction was: can it actually do that, or is it just saying so? An AI describing what it did isn't the same as proof that it did it.
 
 So I checked two ways: I waited for the notification, and I looked at the server code to make sure the check really runs at the time the reminder fires, rather than Rune writing "ok" into the message ahead of time. Both lined up. That's a habit I'm keeping: when a tool says "done," look at the result.
+
+The funny part is that checking cuts both ways. A couple of minutes in, I jumped the gun and decided it hadn't worked. So I checked the server's list of reminders, and there it was, saved with the backup check attached and set to go off at 12:22. It just hadn't been five minutes yet. At 12:22 my phone buzzed, right on time. Rune was right; I was impatient.
 
 ## What stayed the same: I approve anything that changes something
 
