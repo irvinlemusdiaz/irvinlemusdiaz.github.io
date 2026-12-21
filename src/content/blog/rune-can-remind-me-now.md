@@ -14,9 +14,7 @@ But this week I asked **Rune**, my self-hosted AI, to "remind me in 5 minutes to
 
 I said yes. Five minutes later (more on those five minutes below), my phone buzzed:
 
-> **Backup Check**
-> Backup verdict: ok
-> The last nightly backup succeeded and its archive is on the SSD.
+![Phone notification titled Backup Check: "Checking last night's backup status automatically. Backup verdict: ok. The last nightly backup succeeded and its archive is on the SSD."](/images/rune-reminder-ntfy.jpg)
 
 I didn't check anything. Rune did, on schedule, and told me the result. That's the part I keep telling people about. Here's everything that changed in this round, and how it fits together.
 
@@ -41,6 +39,8 @@ The check happens when the reminder fires, not when I set it, so the answer is a
 
 - Listing doesn't need my approval, since it only reads.
 - Scheduling or cancelling shows a card first, and nothing happens until I tap to approve.
+
+![RuneAI approval card: "Schedule phone reminder? Check last night's backup (in 5.0 min)", with Schedule and Skip buttons](/images/rune-reminder-card.jpg)
 - Reminders are saved on the server, so a restart doesn't lose them. They arrive through my own self-hosted notification server, not a third-party service.
 
 I tested it end to end: Rune set the reminder, the server waited, ran the backup check, and my phone buzzed on time with the result.
@@ -91,6 +91,8 @@ This round was a mix of Rune and me. Rune, running through the Qwen Code coding 
 ## Trust, but check
 
 When Rune offered to attach the backup check, its reply said the reminder would "automatically" check the backup and push me the result. My first reaction was: can it actually do that, or is it just saying so? An AI describing what it did isn't the same as proof that it did it.
+
+![Rune offers to attach a backup_status check to the reminder; after I say yes, it reports that it cancelled the plain reminder and scheduled one that will check the backup and push the result to my phone. The speed of each answer shows underneath.](/images/rune-reminder-chat.jpg)
 
 So I checked two ways: I waited for the notification, and I looked at the server code to make sure the check really runs at the time the reminder fires, rather than Rune writing "ok" into the message ahead of time. Both lined up. That's a habit I'm keeping: when a tool says "done," look at the result.
 
